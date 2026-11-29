@@ -138,6 +138,8 @@ partial class IstemciFormu
         altPanel.Padding = new Padding(10, 8, 10, 8);
 
         txtMesaj.Dock = DockStyle.Fill;
+        txtMesaj.Multiline = true;
+        txtMesaj.Font = new Font("Segoe UI", 10F);
         txtMesaj.PlaceholderText = "Mesajınızı yazın ve Enter'a basın  (özel mesaj: /ozel kullanici mesaj)";
 
         btnGonder.Text = "Gönder";

@@ -256,6 +256,21 @@ public partial class IstemciFormu : Form
         lstMesajlar.Items.Add(mesaj);
         lstMesajlar.TopIndex = lstMesajlar.Items.Count - 1;
         sayiEtiketi.Text = $"Mesaj: {lstMesajlar.Items.Count}";
+        YatayGenisligiAyarla(mesaj.ToString());
+    }
+
+    /// <summary>
+    /// Uzun mesajların kesilmemesi için listenin yatay kaydırma genişliğini büyütür.
+    /// Sahibi çizen (owner-draw) listelerde bu değer kendiliğinden hesaplanmaz.
+    /// </summary>
+    private void YatayGenisligiAyarla(string metin)
+    {
+        using Graphics g = lstMesajlar.CreateGraphics();
+        int genislik = (int)g.MeasureString(metin, lstMesajlar.Font).Width + 12;
+        if (genislik > lstMesajlar.HorizontalExtent)
+        {
+            lstMesajlar.HorizontalExtent = genislik;
+        }
     }
 
     private void SistemSatiriEkle(string metin)

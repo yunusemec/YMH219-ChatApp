@@ -160,6 +160,14 @@ public class SunucuMotoru
         {
             // Bağlantı beklenmedik şekilde koptu.
         }
+        catch (ObjectDisposedException)
+        {
+            // İstemci kendi isteğiyle ayrıldığı için akış zaten kapatılmış.
+        }
+        catch (InvalidOperationException)
+        {
+            // Okuyucu kapatılmışken okuma denendi; bağlantı sonlanmış demektir.
+        }
         catch (Exception hata)
         {
             GunlukYaz($"İstemci hatası ({istemci.Adres}): {hata.Message}");

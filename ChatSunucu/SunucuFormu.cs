@@ -19,6 +19,17 @@ public partial class SunucuFormu : Form
         DurumuYansit();
     }
 
+    /// <summary>
+    /// Bölücünün yerini pencere ölçüldükten sonra ayarlar.
+    /// (Tasarımda verilen değer, form boyutlanırken geçersiz kalabiliyor.)
+    /// </summary>
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        int hedef = (int)(bolucu.Height * 0.42);
+        bolucu.SplitterDistance = Math.Clamp(hedef, bolucu.Panel1MinSize + 10, bolucu.Height - bolucu.Panel2MinSize - 10);
+    }
+
     private void OlaylariBagla()
     {
         btnBaslat.Click += BtnBaslat_Click;
@@ -138,7 +149,8 @@ public partial class SunucuFormu : Form
 
     private void Motor_MesajIsledi(object? sender, Mesaj mesaj)
     {
-        GuvenliCalistir(() => GunlugeEkle($"[{mesaj.ZamanMetni}] {mesaj}"));
+        // Mesaj.ToString() zaten zaman damgasını içerir.
+        GuvenliCalistir(() => GunlugeEkle(mesaj.ToString()));
     }
 
     private void Motor_IstemcilerDegisti(object? sender, IReadOnlyList<BagliIstemci> istemciler)
